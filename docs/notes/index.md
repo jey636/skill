@@ -1,4 +1,11 @@
-docs/
+
+
+---
+title: 第一篇笔记
+order: 1
+---
+
+# 第一篇笔记docs/
 ├── .vitepress/
 │   └── config.mts
 ├── notes/

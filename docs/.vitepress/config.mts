@@ -1,10 +1,12 @@
-import { defineConfig } from 'vitepress'
+import { defineConfig, type DefaultTheme, type UserConfig } from 'vitepress'
+import { withSidebar } from 'vitepress-sidebar'
 
-export default defineConfig({
+// 1. 原有的 VitePress 基础配置（去掉了手动的 sidebar）
+const vitePressOptions: UserConfig<DefaultTheme.Config> = {
   lang: 'zh-CN',
   title: 'Skill',
   description: '技术笔记与个人博客',
-  lastUpdated: true, // 开启文章底部的最后更新时间（读取 Git 提交记录）
+  lastUpdated: true,
 
   themeConfig: {
     nav: [
@@ -13,42 +15,16 @@ export default defineConfig({
       { text: '博客', link: '/blog/' }
     ],
 
-    sidebar: {
-      '/notes/': [
-        {
-          text: '技术笔记',
-          collapsed: false,
-          items: [
-            { text: '目录总览', link: '/notes/' },
-            { text: '第一篇笔记', link: '/notes/first-note' }
-          ]
-        }
-      ],
-      '/blog/': [
-        {
-          text: '2026 归档',
-          collapsed: false,
-          items: [
-            { text: '博客总览', link: '/blog/' },
-            { text: '第一篇博客', link: '/blog/first-post' }
-          ]
-        }
-      ]
-    },
-
-    // 右侧大纲目录（同时显示二级和三级标题）
     outline: {
       level: [2, 3],
       label: '页面导航'
     },
 
-    // 文章底部翻页按钮汉化
     docFooter: {
       prev: '上一页',
       next: '下一页'
     },
 
-    // 最后更新时间文案
     lastUpdated: {
       text: '最后更新于',
       formatOptions: {
@@ -57,14 +33,12 @@ export default defineConfig({
       }
     },
 
-    // 移动端与暗黑模式提示文案汉化
     darkModeSwitchLabel: '外观',
     lightModeSwitchTitle: '切换到浅色模式',
     darkModeSwitchTitle: '切换到深色模式',
     sidebarMenuLabel: '菜单',
     returnToTopLabel: '回到顶部',
 
-    // 404 页面汉化
     notFound: {
       title: '页面未找到',
       quote: '看起来你访问了一个不存在的页面，可以返回首页继续浏览。',
@@ -72,7 +46,6 @@ export default defineConfig({
       linkText: '返回首页'
     },
 
-    // 本地搜索框汉化
     search: {
       provider: 'local',
       options: {
@@ -94,15 +67,45 @@ export default defineConfig({
       }
     },
 
-    
     socialLinks: [
       { icon: 'github', link: 'https://github.com/jey636/skill' }
     ],
 
-    // 首页底部页脚
     footer: {
       message: '基于 VitePress 构建',
-      copyright: 'Copyright © 2026-present jey636'
+      copyright: 'Copyright © 2026-present acaels'
     }
   }
-})
+}
+
+
+// 2. 自动侧边栏公共规则（移除通用排序，交由各目录单独决定）
+const commonSidebarOptions = {
+  documentRootPath: '/docs',
+  useTitleFromFileHeading: true,
+  useTitleFromFrontmatter: true,
+  useFolderTitleFromIndexFile: true,
+  useFolderLinkFromIndexFile: true,
+  includeRootIndexFile: true,
+  collapsed: false
+}
+
+// 3. 分别为 /notes/ 和 /blog/ 配置独立排序规则
+const vitePressSidebarOptions = [
+  {
+    ...commonSidebarOptions,
+    scanStartPath: 'notes',
+    resolvePath: '/notes/',
+    sortMenusByFrontmatterOrder: true   // 笔记：按 order 升序排列
+  },
+  {
+    ...commonSidebarOptions,
+    scanStartPath: 'blog',
+    resolvePath: '/blog/',
+    includeRootIndexFile: false,        // 博客侧边栏隐藏 index.md，避免总览页混入日期排序
+    sortMenusByFrontmatterDate: true,   // 博客：按文章顶部的 date 字段排序
+    sortMenusOrderByDescending: true    // 开启倒序（最新文章排在最顶部）
+  }
+]
+
+export default defineConfig(withSidebar(vitePressOptions, vitePressSidebarOptions))
