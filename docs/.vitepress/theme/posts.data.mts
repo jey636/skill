@@ -5,7 +5,6 @@ type Entry = {
   date: string
   url: string
   category: 'blog' | 'notes'
-  text: string
 }
 declare const data: Entry[]
 export { data }
@@ -22,7 +21,7 @@ export default createContentLoader(['blog/**/*.md', 'notes/**/*.md'], {
           new Date(date).toISOString().slice(0, 10) !== date) {
         throw new Error(`${url} 请在文首添加有效的 date，格式为 YYYY-MM-DD`)
       }
-      return { title, date, url, category, text: src.replace(/\s+/g, ' ').trim() }
+      return { title, date, url, category }
     }).sort((a, b) => b.date.localeCompare(a.date) || a.url.localeCompare(b.url))
   }
 })

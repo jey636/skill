@@ -188,7 +188,30 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
-.vp-doc h1 .header-anchor { display: none; }
-@media (hover: none) {
-  .vp-doc .header-anchor { display: none; }
-}
+/* The static build only includes styles used by this theme. */
+* { box-sizing: border-box; }
+body, h1, h2, p, ul { margin: 0; }
+.group ul { padding: 0; list-style: none; }
+a { text-decoration: none; }
+button, input { font: inherit; }
+button { border: none; background: transparent; padding: 0; }
+html.dark { color-scheme: dark; }
+.year { margin-bottom: 14px; }
+article h1 { margin: 12px 0 26px; }
+.vp-doc h2 { margin: 1.6em 0 .6em; }
+.vp-doc p, .vp-doc ul, .vp-doc ol, .vp-doc blockquote { margin-bottom: 1.15em; }
+.vp-doc a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.vp-doc blockquote { margin-left: 0; border-left: 3px solid var(--blue); padding-left: 1em; color: var(--sub); }
+.vp-doc img { max-width: 100%; height: auto; }
+.vp-doc table { display: block; overflow: auto; border-collapse: collapse; }
+.vp-doc th, .vp-doc td { border: 1px solid var(--line); padding: .4em .8em; }
+.vp-doc code { background: var(--line); font: .9em/1.7 var(--mono); padding: 2px 5px; border-radius: 4px; }
+.vp-doc pre { overflow: auto; padding: 21px; background: #8494ad13; border-radius: 8px; }
+.vp-doc pre code { padding: 0; background: transparent; }
+.dark .shiki span { color: var(--shiki-dark, var(--ink)) !important; }
+.vp-doc div[class*="language-"] { position: relative; }
+.vp-doc .copy { position: absolute; top: 4px; right: 10px; color: var(--sub); font: 12px/1.6 system-ui; }
+.vp-doc .copy::before { content: '复制'; }
+.vp-doc .copy.done::before { content: '已复制'; }
+.vp-doc .lang, .vp-doc .header-anchor { display: none; }
+small { display: block; }

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>写作 · 岛屿来信</title>
+<link rel="icon" href="/lighthouse.svg">
+<link rel="stylesheet" href="/admin/editor.css">
+<script src="/admin/markdown-it.min.js" defer></script>
+<script src="/admin/editor.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><img src="/lighthouse.svg" alt="">岛屿来信</a>
+  <nav><a href="/">返回首页</a><button id="logout" hidden>退出登录</button></nav>
+</header>
+<main>
+  <p role="status" id="status">正在连接写作后台…</p>
+  <form id="login" hidden>
+    <h1>写作登录</h1>
+    <input type="hidden" name="username" value="admin" autocomplete="username">
+    <label for="password">管理密码</label>
+    <input id="password" type="password" required autocomplete="current-password" placeholder="输入管理密码">
+    <button class="primary" id="signin">登录</button>
+    <button type="button" id="offline">先在本机写草稿</button>
+  </form>
+  <section id="desk" hidden>
+    <div id="notice" hidden></div>
+    <div class="row top">
+      <select aria-label="选择文章" id="pick"><option value="">新文章</option></select>
+      <button id="new">＋ 新建</button>
+      <button id="relogin" hidden>登录</button>
+    </div>
+    <form id="editor">
+      <div class="row">
+        <select id="category" aria-label="分类"><option value="blog">博客</option><option value="notes">技术笔记</option></select>
+        <input type="date" id="date" required aria-label="发布日期">
+        <button type="button" id="preview">预览</button>
+      </div>
+      <input id="title" aria-label="标题" placeholder="文章标题" maxlength="120" required>
+      <textarea id="body" aria-label="正文" required placeholder="写下今天的想法…&#10;&#10;直接输入正文，或用 Markdown 排版。" maxlength="80000"></textarea>
+      <article id="paper" hidden></article>
+      <div class="row actions">
+        <span id="draftState"></span>
+        <button type="button" id="discard">清除草稿</button>
+        <button type="button" id="remove" hidden>删除文章</button>
+        <button class="primary" id="publish">发布</button>
+      </div>
+    </form>
+    <div class="row links">
+      <button id="download">下载 Markdown</button>
+      <button id="copy">复制 Markdown</button>
+    </div>
+    <div id="fallback" hidden>
+      <p>这是本地草稿。请复制完整内容，在 GitHub 新建文件时粘贴，再点 Commit changes 提交到 main。文件名要保留 .md 后缀。</p>
+      <a id="github" target="_blank" rel="noreferrer">在 GitHub 新建文章 ↗</a>
+    </div>
+    <p class="quiet" id="localHint">草稿仅保存在此浏览器，共用设备上请及时清除。</p>
+    <details><summary>编辑原有 Markdown 文章</summary>
+      <p>原有文章继续保存在 GitHub，点击标题打开对应文件。</p>
+      <div id="files"></div>
+    </details>
+  </section>
+</main>
+</body>
+</html>
