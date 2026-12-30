@@ -11,8 +11,7 @@
   "keywords": [],
   "type": "commonjs",
   "devDependencies": {
-    "vitepress": "^1.6.4",
-    "vitepress-sidebar": "^1.41.0"
+    "vitepress": "^1.6.4"
   },
   "allowScripts": {
     "esbuild@0.21.5": true
